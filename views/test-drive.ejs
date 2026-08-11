@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = 'Book Test Drive' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="page-hero testdrive-hero">
+    <div class="page-hero-content">
+      <h1>Book a Test Drive</h1>
+      <p>Feel the power. Experience the comfort. Drive your dream.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="form-page-grid">
+      <div class="form-info">
+        <h2>Why Test Drive With Us?</h2>
+        <div class="info-item">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <h4>Flexible Scheduling</h4>
+            <p>Choose a date and time that works for you</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-route"></i>
+          <div>
+            <h4>Real Road Experience</h4>
+            <p>Test on actual roads, not just a parking lot</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-user-tie"></i>
+          <div>
+            <h4>Expert Guidance</h4>
+            <p>Our specialists walk you through every feature</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <div>
+            <h4>No Obligation</h4>
+            <p>Zero pressure, just pure driving pleasure</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="page-form" action="/api/test-drive" method="POST">
+        <% if (success) { %>
+          <div class="alert success">
+            <i class="fa-solid fa-circle-check"></i> Your test drive has been booked! We'll confirm via email shortly.
+          </div>
+        <% } %>
+        <h3>Fill Your Details</h3>
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+          <select name="carModel" required>
+            <option value="">Select a Car</option>
+            <% cars.forEach(car => { %>
+              <option value="<%= car.name %>"><%= car.brand %> - <%= car.name %></option>
+            <% }) %>
+            <option value="Any">Any Available Model</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="date" name="preferredDate" required min="<%= new Date().toISOString().split('T')[0] %>">
+          <select name="location">
+            <option value="">Preferred Location</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Indore">Indore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-solid full-width">Book Test Drive <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

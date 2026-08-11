@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = 'All Models' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="page-hero models-hero">
+    <div class="page-hero-content">
+      <h1>All Models</h1>
+      <p>Find the perfect ride from our curated collection</p>
+    </div>
+  </section>
+
+  <!-- ═══ FILTERS ═══ -->
+  <section class="section">
+    <form class="filter-bar" action="/models" method="GET">
+      <div class="filter-group">
+        <input type="text" name="search" placeholder="Search cars..." value="<%= query.search || '' %>">
+      </div>
+      <div class="filter-group">
+        <select name="category">
+          <option value="">All Categories</option>
+          <option value="SUV" <%= query.category === 'SUV' ? 'selected' : '' %>>SUV</option>
+          <option value="Sedan" <%= query.category === 'Sedan' ? 'selected' : '' %>>Sedan</option>
+          <option value="Hatchback" <%= query.category === 'Hatchback' ? 'selected' : '' %>>Hatchback</option>
+          <option value="Electric" <%= query.category === 'Electric' ? 'selected' : '' %>>Electric</option>
+          <option value="Sports" <%= query.category === 'Sports' ? 'selected' : '' %>>Sports</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select name="fuel">
+          <option value="">All Fuel Types</option>
+          <option value="Petrol" <%= query.fuel === 'Petrol' ? 'selected' : '' %>>Petrol</option>
+          <option value="Diesel" <%= query.fuel === 'Diesel' ? 'selected' : '' %>>Diesel</option>
+          <option value="Electric" <%= query.fuel === 'Electric' ? 'selected' : '' %>>Electric</option>
+          <option value="Hybrid" <%= query.fuel === 'Hybrid' ? 'selected' : '' %>>Hybrid</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select name="sort">
+          <option value="">Sort By</option>
+          <option value="price-low" <%= query.sort === 'price-low' ? 'selected' : '' %>>Price: Low to High</option>
+          <option value="price-high" <%= query.sort === 'price-high' ? 'selected' : '' %>>Price: High to Low</option>
+          <option value="newest" <%= query.sort === 'newest' ? 'selected' : '' %>>Newest First</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-solid">Filter</button>
+      <a href="/models" class="btn btn-outline">Reset</a>
+    </form>
+
+    <!-- ═══ CAR GRID ═══ -->
+    <% if (cars.length > 0) { %>
+      <p class="results-count"><%= cars.length %> car(s) found</p>
+      <div class="car-grid">
+        <% cars.forEach(car => { %>
+          <div class="car-card">
+            <div class="car-card-img">
+              <img src="<%= car.image %>" alt="<%= car.name %>" loading="lazy">
+              <% if (car.isElectric) { %>
+                <span class="card-badge electric">EV</span>
+              <% } %>
+              <% if (car.isFeatured) { %>
+                <span class="card-badge featured">Featured</span>
+              <% } %>
+            </div>
+            <div class="car-card-body">
+              <span class="car-brand"><%= car.brand %></span>
+              <h3><%= car.name %></h3>
+              <div class="car-specs">
+                <span><i class="fa-solid fa-gas-pump"></i> <%= car.fuelType %></span>
+                <span><i class="fa-solid fa-gauge-high"></i> <%= car.mileage || 'N/A' %></span>
+                <span><i class="fa-solid fa-gears"></i> <%= car.transmission %></span>
+              </div>
+              <div class="car-card-footer">
+                <p class="car-price">&#8377;<%= (car.price / 100000).toFixed(1) %> Lakh</p>
+                <div>
+                  <a href="/car/<%= car._id %>" class="btn btn-sm">View</a>
+                  <form action="/cart/add" method="POST" style="display:inline">
+                    <input type="hidden" name="carId" value="<%= car._id %>">
+                    <button type="submit" class="btn btn-sm btn-cart"><i class="fa-solid fa-cart-plus"></i></button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>No Cars Found</h3>
+        <p>Try adjusting your filters or check back later for new arrivals.</p>
+        <a href="/models" class="btn btn-solid">View All</a>
+      </div>
+    <% } %>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

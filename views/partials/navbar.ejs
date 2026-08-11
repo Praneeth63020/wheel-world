@@ -1,0 +1,21 @@
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <a href="/"><i class="fa-solid fa-steering-wheel"></i> WHEEL WORLD</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-options" id="navMenu">
+    <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+    <a href="/electric" class="<%= currentPath === '/electric' ? 'active' : '' %>">Electric</a>
+    <a href="/models" class="<%= currentPath === '/models' ? 'active' : '' %>">All Models</a>
+    <a href="/test-drive" class="<%= currentPath === '/test-drive' ? 'active' : '' %>">Test Drive</a>
+    <a href="/locations" class="<%= currentPath === '/locations' ? 'active' : '' %>">Locations</a>
+    <a href="/cart" class="nav-cart <%= currentPath === '/cart' ? 'active' : '' %>">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <% if (cartCount > 0) { %>
+        <span class="cart-badge"><%= cartCount %></span>
+      <% } %>
+    </a>
+  </div>
+</nav>

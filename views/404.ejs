@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = '404' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <section class="section error-page">
+    <div class="empty-state">
+      <i class="fa-solid fa-road-barrier"></i>
+      <h1>404</h1>
+      <h3>Road Not Found</h3>
+      <p>Looks like you took a wrong turn. Let's get you back on track.</p>
+      <a href="/" class="btn btn-solid">Back to Home</a>
+    </div>
+  </section>
+  <%- include('partials/footer') %>
+</body>
+</html>

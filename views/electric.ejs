@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = 'Electric Vehicles' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- ═══ EV HERO ═══ -->
+  <section class="page-hero ev-hero">
+    <div class="page-hero-content">
+      <h1>Electric Revolution</h1>
+      <p>Zero emissions. Maximum performance. The future drives here.</p>
+    </div>
+  </section>
+
+  <!-- ═══ EV STATS ═══ -->
+  <section class="section ev-stats">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>0-100 km/h</h3>
+        <p>in under 4 seconds</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-road"></i>
+        <h3>500+ km</h3>
+        <p>range per charge</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-leaf"></i>
+        <h3>Zero</h3>
+        <p>tailpipe emissions</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h3>&#8377;1.2/km</h3>
+        <p>running cost</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EV LISTINGS ═══ -->
+  <section class="section">
+    <h2 class="section-title">Our Electric Fleet</h2>
+    <% if (cars.length > 0) { %>
+      <div class="car-grid">
+        <% cars.forEach(car => { %>
+          <div class="car-card">
+            <div class="car-card-img">
+              <img src="<%= car.image %>" alt="<%= car.name %>" loading="lazy">
+              <span class="card-badge electric">EV</span>
+            </div>
+            <div class="car-card-body">
+              <span class="car-brand"><%= car.brand %></span>
+              <h3><%= car.name %></h3>
+              <div class="car-specs">
+                <span><i class="fa-solid fa-bolt"></i> <%= car.fuelType %></span>
+                <span><i class="fa-solid fa-gauge-high"></i> <%= car.mileage || 'N/A' %></span>
+                <span><i class="fa-solid fa-gears"></i> <%= car.transmission %></span>
+              </div>
+              <div class="car-card-footer">
+                <p class="car-price">&#8377;<%= (car.price / 100000).toFixed(1) %> Lakh</p>
+                <a href="/car/<%= car._id %>" class="btn btn-sm">View</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-charging-station"></i>
+        <h3>EV Fleet Coming Soon</h3>
+        <p>Our electric vehicle lineup is being prepared. Register your interest to be notified!</p>
+        <a href="/#contact-form" class="btn btn-solid">Register Interest</a>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- ═══ EV CTA ═══ -->
+  <section class="section ev-cta">
+    <div class="cta-box">
+      <h2>Ready to go Electric?</h2>
+      <p>Book a test drive and experience the future of driving today.</p>
+      <a href="/test-drive" class="btn btn-white">Book Test Drive</a>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

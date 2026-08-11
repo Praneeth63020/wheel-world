@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = car.name %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="section car-detail">
+    <a href="/models" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Models</a>
+
+    <div class="detail-grid">
+      <div class="detail-image">
+        <img src="<%= car.image %>" alt="<%= car.name %>">
+        <% if (car.isElectric) { %>
+          <span class="card-badge electric">EV</span>
+        <% } %>
+      </div>
+
+      <div class="detail-info">
+        <span class="car-brand"><%= car.brand %></span>
+        <h1><%= car.name %></h1>
+        <p class="detail-price">&#8377;<%= (car.price / 100000).toFixed(1) %> Lakh</p>
+        <% if (car.emi) { %>
+          <p class="detail-emi">EMI starts at &#8377;<%= car.emi.toLocaleString() %>/month</p>
+        <% } %>
+
+        <div class="detail-specs">
+          <div class="spec-item">
+            <i class="fa-solid fa-gas-pump"></i>
+            <span><%= car.fuelType %></span>
+          </div>
+          <div class="spec-item">
+            <i class="fa-solid fa-gears"></i>
+            <span><%= car.transmission %></span>
+          </div>
+          <div class="spec-item">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span><%= car.mileage || 'N/A' %></span>
+          </div>
+          <div class="spec-item">
+            <i class="fa-solid fa-couch"></i>
+            <span><%= car.seats %> Seats</span>
+          </div>
+          <% if (car.engine) { %>
+          <div class="spec-item">
+            <i class="fa-solid fa-engine"></i>
+            <span><%= car.engine %></span>
+          </div>
+          <% } %>
+          <% if (car.power) { %>
+          <div class="spec-item">
+            <i class="fa-solid fa-bolt"></i>
+            <span><%= car.power %></span>
+          </div>
+          <% } %>
+        </div>
+
+        <% if (car.description) { %>
+          <p class="detail-desc"><%= car.description %></p>
+        <% } %>
+
+        <% if (car.features && car.features.length) { %>
+          <div class="detail-features">
+            <h3>Key Features</h3>
+            <ul>
+              <% car.features.forEach(f => { %>
+                <li><i class="fa-solid fa-check"></i> <%= f %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <div class="detail-actions">
+          <form action="/cart/add" method="POST">
+            <input type="hidden" name="carId" value="<%= car._id %>">
+            <button type="submit" class="btn btn-solid"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          </form>
+          <a href="/test-drive" class="btn btn-outline">Book Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Cars -->
+    <% if (related.length > 0) { %>
+      <div class="related-section">
+        <h2>You Might Also Like</h2>
+        <div class="car-grid">
+          <% related.forEach(r => { %>
+            <div class="car-card">
+              <div class="car-card-img">
+                <img src="<%= r.image %>" alt="<%= r.name %>" loading="lazy">
+              </div>
+              <div class="car-card-body">
+                <span class="car-brand"><%= r.brand %></span>
+                <h3><%= r.name %></h3>
+                <div class="car-card-footer">
+                  <p class="car-price">&#8377;<%= (r.price / 100000).toFixed(1) %> Lakh</p>
+                  <a href="/car/<%= r._id %>" class="btn btn-sm">View</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+</head>
+<body>
+
+<!-- ═══ HERO SECTION ═══ -->
+<header class="hero">
+  <%- include('partials/navbar') %>
+  <div class="hero-content">
+    <p class="hero-tag">WHEELS</p>
+    <p class="hero-tag">NEVER</p>
+    <p class="hero-tag">BREAK</p>
+    <p class="hero-tag">HEART</p>
+    <a href="#contact-form" class="btn btn-white">Register Your Interest</a>
+  </div>
+</header>
+
+<!-- ═══ FIND YOUR CAR ═══ -->
+<section class="section find-car">
+  <h2 class="section-title">Find Your Car</h2>
+  <div class="options-grid">
+    <div class="option-card">
+      <i class="fa-solid fa-car"></i>
+      <h3>Find a New Car</h3>
+      <p>Browse our latest collection of premium cars</p>
+      <a href="/models" class="btn btn-outline">Search</a>
+    </div>
+    <div class="option-card">
+      <i class="fa-solid fa-gear"></i>
+      <h3>Book a Test Drive</h3>
+      <p>Experience the thrill before you buy</p>
+      <a href="/test-drive" class="btn btn-outline">Book Now</a>
+    </div>
+    <div class="option-card">
+      <i class="fa-solid fa-key"></i>
+      <h3>Buy Your Own</h3>
+      <p>Configure and order your dream car</p>
+      <a href="/models" class="btn btn-outline">Explore</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVENTURE BANNER ═══ -->
+<section class="banner-adventure">
+  <div class="banner-text">
+    <p class="banner-headline">FAST. FURIOUS. FUN.</p>
+    <a href="/models?category=SUV" class="btn btn-ghost">Discover</a>
+  </div>
+</section>
+
+<!-- ═══ LEGACY IMAGE ═══ -->
+<section class="legacy-section">
+  <img src="https://static3.toyotabharat.com/images/showroom/hilux/legacy-cars.webp" alt="Legacy Cars" class="legacy-img" loading="lazy">
+</section>
+
+<!-- ═══ EV SECTION ═══ -->
+<section class="ev-section">
+  <div class="ev-overlay">
+    <p class="ev-price">Price starts at <span>&#8377;10 Lakhs</span></p>
+    <h2 class="ev-title">EV CAR</h2>
+    <p class="ev-subtitle">Now Execute With New Features.</p>
+    <a href="/electric" class="btn btn-white">Explore EVs</a>
+  </div>
+</section>
+
+<!-- ═══ CONTACT FORM ═══ -->
+<section class="form-section" id="contact-form">
+  <div class="form-overlay">
+    <div class="form-content">
+      <h2>Register Your Interest</h2>
+      <p>Get exclusive offers and updates delivered to you</p>
+    </div>
+    <form class="contact-form" action="/api/contact" method="POST">
+      <input type="text" name="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number">
+      <input type="text" name="city" placeholder="Your City" required>
+      <input type="text" name="state" placeholder="Your State" required>
+      <input type="hidden" name="interest" value="general">
+      <button type="submit" class="btn btn-solid">Submit <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+  </div>
+  <% if (typeof submitted !== 'undefined') { %>
+    <div class="toast success">Thank you! We'll contact you soon.</div>
+  <% } %>
+</section>
+
+<!-- ═══ FEATURED CAR ═══ -->
+<section class="section featured-car">
+  <div class="featured-grid">
+    <img src="https://images.hindustantimes.com/auto/img/2024/02/27/600x338/Thar_Earth_Edition_1_1709034072547_1709034080282.jpg" alt="Mahindra Thar" class="featured-img" loading="lazy">
+    <div class="featured-info">
+      <span class="featured-badge">Featured</span>
+      <h2>MAHINDRA THAR</h2>
+      <p class="emi-text">Monthly EMI starts <strong>&#8377;47,000/Month</strong></p>
+      <p>Exciting offers across the Thar range. Conquer every terrain with style and power.</p>
+      <div class="featured-actions">
+        <a href="/models" class="btn btn-solid">View Details <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/test-drive" class="btn btn-outline">Test Drive</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>

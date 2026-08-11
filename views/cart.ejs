@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = 'My Cart' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="section cart-page">
+    <h1 class="section-title">My Cart</h1>
+
+    <% if (cart.length > 0) { %>
+      <div class="cart-grid">
+        <div class="cart-items">
+          <% let total = 0; %>
+          <% cart.forEach(item => { %>
+            <% total += item.price; %>
+            <div class="cart-item">
+              <img src="<%= item.image %>" alt="<%= item.name %>">
+              <div class="cart-item-info">
+                <span class="car-brand"><%= item.brand %></span>
+                <h3><%= item.name %></h3>
+                <p class="car-category"><%= item.category %></p>
+                <p class="car-price">&#8377;<%= (item.price / 100000).toFixed(1) %> Lakh</p>
+                <% if (item.emi) { %>
+                  <p class="cart-emi">EMI: &#8377;<%= item.emi.toLocaleString() %>/mo</p>
+                <% } %>
+              </div>
+              <form action="/cart/remove" method="POST">
+                <input type="hidden" name="carId" value="<%= item.id %>">
+                <button type="submit" class="btn-remove" title="Remove"><i class="fa-solid fa-trash"></i></button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Items</span>
+            <span><%= cart.length %> car(s)</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>&#8377;<%= (total / 100000).toFixed(1) %> Lakh</span>
+          </div>
+          <a href="/#contact-form" class="btn btn-solid full-width">Enquire Now</a>
+          <form action="/cart/clear" method="POST">
+            <button type="submit" class="btn btn-outline full-width">Clear Cart</button>
+          </form>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3>Your Cart is Empty</h3>
+        <p>Browse our models and add your favorites!</p>
+        <a href="/models" class="btn btn-solid">Browse Models</a>
+      </div>
+    <% } %>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

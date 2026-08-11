@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header') %>
+  <% pageTitle = 'Our Locations' %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="page-hero locations-hero">
+    <div class="page-hero-content">
+      <h1>Our Showrooms</h1>
+      <p>Visit us at a location near you</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="locations-grid">
+      <% locations.forEach((loc, i) => { %>
+        <div class="location-card" style="animation-delay: <%= i * 0.1 %>s">
+          <div class="location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3><%= loc.city %></h3>
+          <p class="loc-address"><%= loc.address %></p>
+          <div class="loc-detail">
+            <p><i class="fa-solid fa-phone"></i> <%= loc.phone %></p>
+            <p><i class="fa-solid fa-clock"></i> <%= loc.hours %></p>
+          </div>
+          <a href="https://maps.google.com/?q=<%= encodeURIComponent(loc.address) %>" target="_blank" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-map-location-dot"></i> Get Directions
+          </a>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section map-cta">
+    <div class="cta-box">
+      <h2>Can't find a showroom near you?</h2>
+      <p>We're expanding rapidly. Register your interest and we'll notify you when we open in your city.</p>
+      <a href="/#contact-form" class="btn btn-white">Register Interest</a>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
